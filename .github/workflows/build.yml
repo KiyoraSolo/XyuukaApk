@@ -30,6 +30,18 @@ jobs:
           s=s.replace('</application>',service)
           open(p,'w').write(s)
           PY
+      - name: WebView jangan di-pause
+        run: |
+          cat > android/app/src/main/java/com/xyuuka/music/MainActivity.java << 'JAVA'
+          package com.xyuuka.music;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onPause() {
+                  // sengaja kosong, biar musik tetep jalan di background
+              }
+          }
+          JAVA
       - run: npx cap sync android
       - run: cd android && ./gradlew assembleDebug
       - uses: softprops/action-gh-release@v2
