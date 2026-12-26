@@ -1,0 +1,9 @@
+{
+  "appId": "com.xyuuka.music",
+  "appName": "Xyuuka Music",
+  "webDir": "www",
+  "server": {
+    "url": "https://xyuukamusic.vercel.app",
+    "cleartext": true
+  }
+}
