@@ -20,7 +20,12 @@ jobs:
           <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
           <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
           </manifest>'''
-          open(p,'w').write(s.replace('</manifest>',izin))
+          s=s.replace('</manifest>',izin)
+          service='''<service android:name="io.capawesome.capacitorjs.plugins.foregroundservice.AndroidForegroundService" android:foregroundServiceType="mediaPlayback" android:exported="false"/>
+          <receiver android:name="io.capawesome.capacitorjs.plugins.foregroundservice.NotificationActionBroadcastReceiver" android:exported="false"/>
+          </application>'''
+          s=s.replace('</application>',service)
+          open(p,'w').write(s)
           PY
       - run: npx cap sync android
       - run: cd android && ./gradlew assembleDebug
